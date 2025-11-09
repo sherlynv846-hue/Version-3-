@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>2nd Anniversary Adventure</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="intro" class="screen">
+    <div class="intro-card">
+      <h1 class="title">2nd Anniversary Adventure</h1>
+      <p class="subtitle">Collect the 8 light-blue shards in an enchanted forest.</p>
+      <div class="splash">
+        <img src="assets/splash_sprites.png" alt="Characters and Duck" />
+      </div>
+      <div class="controls">
+        <p><strong>Desktop</strong>: ← → or A D to move • Space to jump • Q to quack</p>
+        <p><strong>Mobile</strong>: Use on-screen buttons</p>
+      </div>
+      <button id="startBtn" class="btn">Start</button>
+    </div>
+  </div>
+
+  <div id="game" class="screen hidden">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+    <div id="hud">
+      <button id="muteBtn" class="btn small" title="Toggle music & sounds">🔊</button>
+      <button id="pauseBtn" class="btn small" title="Pause (P)">⏸</button>
+      <span id="shardCount">Shards: 0 / 8</span>
+    </div>
+    <div id="pause" class="hidden overlay"><h2>Paused</h2><p>Press <b>P</b> or tap Resume.</p><button id="resumeBtn" class="btn">Resume</button></div>
+    <div id="portalHint" class="hidden overlay"><h3>Portal Unlocked</h3><p>Step into the glowing arch →</p></div>
+    <div id="victory" class="hidden overlay">
+      <h2>All shards collected! ✨</h2>
+      <p>Happy 2nd Anniversary! Press <b>R</b> or tap Start to play again.</p>
+    </div>
+
+    <!-- Mobile controls -->
+    <div id="mobileControls" class="hidden">
+      <div class="pad left">
+        <button id="btnLeft"  class="padbtn">◀</button>
+        <button id="btnRight" class="padbtn">▶</button>
+      </div>
+      <div class="pad right">
+        <button id="btnJump"  class="padbtn primary">⤴</button>
+        <button id="btnQuack" class="padbtn">🦆</button>
+        <button id="btnPause" class="padbtn">⏸</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
